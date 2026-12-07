@@ -542,7 +542,7 @@ Function Import-ConfigMgrModule {
     Write-Host -ForegroundColor Cyan "Override = $Override"
 
     # If override flag is set, skip all checks and go straight to main menu
-    if ($Override -eq 1) {
+    if ($Override -eq 0) {
         Invoke-MainMenu
         return
     }
