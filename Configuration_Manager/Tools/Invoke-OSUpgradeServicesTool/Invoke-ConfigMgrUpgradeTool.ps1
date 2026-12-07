@@ -42,8 +42,7 @@ $UBR = (Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion").U
 $FullBuild = "$($OS.Version).$UBR"
 $OSName = (Get-CimInstance -ClassName Win32_OperatingSystem).Caption
 
-#Override the SCCM Check (1, yes, 0 no - default)
-$GlobalOverride = "0"
+#
 
 #region Services Used
 
@@ -533,16 +532,17 @@ Function Get-CMComponentStatus {
 } # Get-CMComponentStatus
 
 Function Import-ConfigMgrModule {
-
-    param(
-        [int]$Override
+    # Override the SCCM Check (1, yes, 0 no - default)
+    param (
+        [Parameter(Mandatory = $false)]
+        [ValidateSet(0, 1)]
+        [int]$Override = 0
     )
         
-    Write-Host -ForegroundColor Cyan "GlobalOverride = $GlobalOverride"
     Write-Host -ForegroundColor Cyan "Override = $Override"
 
     # If override flag is set, skip all checks and go straight to main menu
-    if ($Override -eq 0) {
+    if ($Override -eq 1) {
         Invoke-MainMenu
         return
     }
@@ -1355,4 +1355,4 @@ Function Invoke-AboutScript {
 # START SCRIPT  #
 #################
 
-Import-ConfigMgrModule -Override $GlobalOverride
+Import-ConfigMgrModule -Override
